@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derell: notch dengan mata untuk Windows</title>
+<meta name="description" content="Derell menaruh musik, timer fokus, tugas, dan jadwal salat di notch kecil di tepi atas layar Windows. Gratis, tanpa akun, data tetap di PC-mu.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Derell: notch dengan mata untuk Windows">
+<meta property="og:description" content="Musik, fokus, tugas, dan jadwal salat di tepi atas layarmu.">
+<meta property="og:url" content="https://mhrekyy.github.io/derell/">
+<meta property="og:image" content="https://mhrekyy.github.io/derell/gambar/sampul.jpg">
+<link rel="icon" href="gambar/ikon.png">
+<link rel="preload" href="font/Unbounded-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="gaya.css">
+<script defer src="ikon.js"></script><script defer src="rilis.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="lompat" href="#unduh">Langsung ke unduhan</a>
+
+<!-- Notch: demo hidup sekaligus navigasi. Terbuka di atas halaman, mengecil saat digulir. -->
+<div class="notch" id="notch" data-buka="1">
+  <div class="pil">
+    <button class="pil-tombol" id="pil" aria-expanded="true" aria-controls="panel">
+      <svg class="rell kecil" data-rell="kecil" aria-hidden="true"></svg>
+      <span class="jam" data-jam>14.20</span>
+      <span class="pil-status" id="pilStatus"></span>
+      <span class="sr">Buka demo Derell</span>
+    </button>
+    <a class="pil-unduh" href="#unduh">Unduh</a>
+  </div>
+  <div class="panel" id="panel">
+    <div class="bar">
+      <div class="tab" role="tablist" aria-label="Coba fitur Derell" id="tab"></div>
+      <span class="tab-nama" id="tabNama">Beranda</span>
+      <span class="jam" data-jam>14.20</span>
+    </div>
+    <div class="isi" id="isi">
+      <section data-panel="beranda" class="p-beranda">
+        <button class="muka" aria-label="Sapa Rell"><svg class="rell" data-rell="utama" aria-hidden="true"></svg></button>
+        <div>
+          <p class="redup" id="sapa">Selamat siang</p>
+          <p class="besar" data-jam>14.20</p>
+          <p class="redup" id="barisRell">Aku Rell. Klik mukaku, atau coba tab lain.</p>
+        </div>
+      </section>
+      <section data-panel="musik" class="p-musik" hidden>
+        <svg class="sampul" viewBox="0 0 480 480" role="img" aria-label="Sampul lagu demo Hinggap di Tepi Layar" id="sampul"></svg>
+        <div>
+          <p class="judul">Hinggap di Tepi Layar</p>
+          <p class="redup">Rell &amp; Kawan · lagu demo, tanpa suara</p>
+          <div class="geser"><canvas id="lagu"></canvas><input type="range" id="lagu-r" min="0" max="200" value="50" aria-label="Posisi lagu"></div>
+          <p class="ujung"><span id="lagu-a">0:50</span><span>3:20</span></p>
+          <button class="bulat" id="putar" aria-label="Putar atau jeda"></button>
+          <p class="lirik" id="lirik" aria-live="off"></p>
+        </div>
+      </section>
+      <section data-panel="fokus" class="p-fokus" hidden>
+        <div class="cincin"><canvas id="cincin"></canvas><p><b id="sisa">25:00</b><span class="redup" id="fase">Siap</span></p></div>
+        <div>
+          <p class="judul">25 menit, satu tugas</p>
+          <p class="redup">Di sini waktunya dipercepat 60 kali supaya kamu tidak perlu menunggu.</p>
+          <div class="baris"><button class="utama" id="fokusMulai">Mulai</button><button class="diam" id="fokusUlang">Ulang</button></div>
+        </div>
+      </section>
+      <section data-panel="tugas" class="p-tugas" hidden>
+        <form id="formTugas"><label class="sr" for="tugasBaru">Tugas baru</label>
+          <input id="tugasBaru" maxlength="60" autocomplete="off" placeholder="Coba: Rapat besok 14.00"><output id="tugasJam"></output></form>
+        <ul id="daftar"></ul>
+      </section>
+      <section data-panel="salat" class="p-salat" hidden>
+        <div class="salat-atas"><p><span class="besar sedang" id="salatNama">Ashar</span> <span class="besar sedang pudar" id="salatJam">15.25</span><br><b class="lemon" id="salatSisa"></b></p><p class="redup kanan">Jakarta, 31 Desember<br>contoh jadwal</p></div>
+        <canvas id="hari" role="img" aria-label="Penggaris hari dengan lima waktu salat"></canvas>
+      </section>
+      <section data-panel="layar" class="p-layar" hidden>
+        <div><p class="besar sedang">4 j 4 m</p><p class="redup">Rata-rata 7 hari 5 j 47 m</p><p class="lemon"><b>Sisa 1 j 56 m dari batas 6 jam</b></p><p class="redup kecilan">1 garis = 1 jam. Arahkan ke satu hari.</p></div>
+        <canvas id="minggu" role="img" aria-label="Waktu layar tujuh hari, antara 4 sampai 7,75 jam"></canvas>
+      </section>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="atas">
+    <div class="mata" aria-hidden="true"><i></i><i></i></div>
+    <div class="hero-isi">
+      <h1>Tepi layarmu punya mata.</h1>
+      <p>Derell menaruh musik, timer fokus, tugas, dan jadwal salat di notch kecil di atas layar Windows. Yang di atas itu bukan gambar, coba saja.</p>
+      <div class="baris">
+        <a class="utama gelap" href="#unduh" id="heroUnduh">Unduh untuk Windows</a>
+        <a class="tautan" href="#video">Tonton 36 detik</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hari" id="hari-derell" aria-labelledby="hariJudul">
+    <div class="lekat">
+      <div class="hari-teks"><h2 id="hariJudul">Satu hari, satu notch.</h2>
+        <div class="hari-jam"><b id="hJam">08.00</b><div><h3 id="hNama">Tugas</h3><p id="hTeks"></p></div></div></div>
+      <div class="laptop"><div class="layar" id="layarLaptop"><div class="mata" aria-hidden="true"><i></i><i></i></div></div><div class="dasar"></div></div>
+      <div class="penggaris"><canvas id="penggaris"></canvas><input type="range" id="penggaris-r" min="0" max="5" step="1" value="0" aria-label="Pilih jam"></div>
+    </div>
+  </section>
+
+  <section class="video" id="video" aria-labelledby="videoJudul">
+    <h2 id="videoJudul">Lihat Rell bekerja.</h2>
+    <div class="bingkai"><video id="vid" src="video/derell-demo.mp4" preload="metadata" playsinline poster="gambar/sampul.jpg"></video>
+      <button id="vidMain" aria-label="Putar video demo"><svg viewBox="0 0 92 92" class="rell" data-rell="video" aria-hidden="true"></svg><span>Putar, 36 detik</span></button></div>
+    <p class="catat">Video animasi dari tampilan asli aplikasi, dengan data contoh.</p>
+  </section>
+
+  <section class="lain" aria-labelledby="lainJudul">
+    <h2 id="lainJudul">Yang lain ikut, kalau kamu nyalakan.</h2>
+    <p class="lead">Ada 14 fitur. Yang kamu matikan tidak dimuat ke memori, jadi Derell tetap kecil.</p>
+    <dl id="lain"></dl>
+  </section>
+
+  <section class="jujur" aria-labelledby="jujurJudul">
+    <h2 id="jujurJudul">Datamu tidak ke mana-mana.</h2>
+    <div class="dua">
+      <p>Tidak ada akun dan tidak ada pelacakan. Tugas, riwayat, dan pengaturan tersimpan sebagai file biasa di PC-mu. Dikte dan baca teks dari gambar juga berjalan di PC.</p>
+      <p>Internet hanya dipakai untuk dua hal: mencari lirik di LRCLIB (judul dan artis lagu dikirim ke sana, bisa dimatikan) dan mengunduh model Dikte satu kali, saat kamu memintanya.</p>
+    </div>
+  </section>
+
+  <section class="unduh" id="unduh" aria-labelledby="unduhJudul">
+    <div class="unduh-muka"><svg class="rell" data-rell="unduh" aria-hidden="true"></svg></div>
+    <div class="unduh-isi">
+      <h2 id="unduhJudul">Bawa pulang Rell.</h2>
+      <div class="os" role="tablist" aria-label="Sistem operasi" id="os">
+        <button role="tab" data-os="windows" aria-controls="os-windows">Windows</button><button role="tab" data-os="mac" aria-controls="os-mac">macOS</button><button role="tab" data-os="linux" aria-controls="os-linux">Linux</button>
+      </div>
+      <div id="os-windows" role="tabpanel">
+        <p class="hp">Kamu sedang di HP. Derell dipasang di PC Windows, jadi <button class="tautan" id="salin">salin tautan halaman ini</button> untuk dibuka di sana.</p>
+        <div class="paket"><div><h3>Lengkap</h3><p>Pilih ini kalau ragu. Ekstrak, buka <code>Derell.exe</code>, selesai.</p></div><a class="utama" data-unduh="lengkap" download>Unduh</a></div>
+        <div class="paket"><div><h3>Ringan</h3><p>Lebih kecil, tetapi butuh <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop Runtime 10</a> di PC-mu.</p></div><a class="diam" data-unduh="ringan" download>Unduh</a></div>
+        <p class="redup">Windows 10 versi 1809 atau lebih baru, 64-bit. Versi <span id="versi"></span>.</p>
+        <details><summary>Windows menampilkan peringatan biru?</summary>
+          <p>Derell belum punya tanda tangan digital berbayar, jadi SmartScreen belum mengenal pembuatnya. Cocokkan dulu sidik jari zip dengan yang di bawah. Kalau sama, klik <b>More info</b>, lalu <b>Run anyway</b>. Kalau berbeda, hapus filenya.</p>
+          <pre><code>Get-FileHash .\<span id="shaNama"></span></code></pre>
+          <dl class="sha"><dt>Lengkap</dt><dd data-sha="lengkap"></dd><dt>Ringan</dt><dd data-sha="ringan"></dd></dl></details>
+      </div>
+      <div id="os-mac" role="tabpanel" hidden><h3>Belum ada versi macOS.</h3><p>Derell dibuat khusus Windows: ia memakai panel media, mikrofon, dan jendela milik Windows. Versi Mac berarti menulis ulang aplikasinya, jadi aku tidak mau menjanjikan tanggal.</p></div>
+      <div id="os-linux" role="tabpanel" hidden><h3>Belum ada versi Linux.</h3><p>Alasannya sama dengan macOS: Derell bergantung pada bagian dalam Windows. Demo di atas halaman ini tetap bisa kamu mainkan.</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>Derell dan Rell dibuat oleh Reky. Font Unbounded (OFL), ikon Phosphor (MIT). <a href="lisensi.txt">Lisensi</a></p><a href="#atas">Kembali ke atas</a></footer>
+</body>
+</html>
