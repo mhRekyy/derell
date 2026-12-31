@@ -1,16 +1,16 @@
 // dibuat oleh tools/website.py
 const RILIS = {
-  "versi": "0.6.1",
+  "versi": "0.7.0",
   "lengkap": {
-    "file": "Derell-0.6.1-lengkap-win-x64.zip",
-    "url": "unduhan/Derell-0.6.1-lengkap-win-x64.zip",
+    "file": "Derell-0.7.0-lengkap-win-x64.zip",
+    "url": "unduhan/Derell-0.7.0-lengkap-win-x64.zip",
     "mb": 74.6,
-    "sha": "5ef14a684acf7d97fc29cae5983cd04b2e40aba5424b7c6549a9f0fb6f5e7a52"
+    "sha": "72d6dfcbe8adfd825bf03efb5c2e6438e9e24ed672d0e46cfca02cedf52443b6"
   },
   "ringan": {
-    "file": "Derell-0.6.1-ringan-win-x64.zip",
-    "url": "unduhan/Derell-0.6.1-ringan-win-x64.zip",
+    "file": "Derell-0.7.0-ringan-win-x64.zip",
+    "url": "unduhan/Derell-0.7.0-ringan-win-x64.zip",
     "mb": 8.6,
-    "sha": "2aad768b4873fb8438c649138dd17b23062cc9033473570aede1e4e3f41e96aa"
+    "sha": "5f5bb98af91a6cd5d4e17bcc04753854ab6f574bc3a68ba3d7abf0b8a9083b5d"
   }
 };
